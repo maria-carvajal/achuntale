@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achúntale</title>
+<meta name="claude:search" content="Achúntale es un buscador de regalos: la persona que recibe responde un cuestionario de alternativas paso a paso sobre sus gustos, y quien regala elige ocasión y presupuesto para recibir ideas con links a tiendas chilenas. Tiene un estilo alegre, con rojo, amarillo y una caja de regalo ilustrada. Parecido a una lista de deseos o un quiz de regalos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1418);--ink:light-dark(#241a22,#fbf3ee);--mut:light-dark(#6f6470,#c3b5bd);--soft:light-dark(#fff3ef,#2b1f26);--line:light-dark(#f2dcd6,#4a3640);--red:#ec4130;--deep:#c42a1c;--sun:#ffc93c;--card:light-dark(#fff,#241a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;background:none;border:0;color:#fff;padding:0}
+.logo svg{width:34px;height:34px}
+.top small{opacity:.9;font-weight:700}
+</style>
+<header class="top"><div class="in"><button class="logo" id="home" aria-label="Volver al inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="16" width="30" height="20" rx="3" fill="#ffc93c"/><rect x="3" y="11" width="34" height="7" rx="2" fill="#fff"/><rect x="18" y="11" width="4" height="25" fill="#c42a1c"/><path d="M20 11c-4-7-11-6-10-2 1 3 6 3 10 2zm0 0c4-7 11-6 10-2-1 3-6 3-10 2z" fill="#fff"/></svg>Achúntale</button><small>Regalos que sí le gustan</small></div></header>
+
+<style>
+#app{min-height:70vh}
+.hero{background:var(--red);color:#fff;padding:28px 0 0;overflow:hidden}
+.hero .in{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:700;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:19px;max-width:34ch;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:36px}
+.big{min-height:56px;padding:0 26px;border-radius:999px;border:0;font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big.y{background:var(--sun);color:#241a22}.big.w{background:#fff;color:var(--deep)}
+.big.r{background:var(--red);color:#fff}.big.k{background:var(--ink);color:var(--bg)}
+.big:disabled{opacity:.4;transform:none;cursor:not-allowed}
+.hero svg.art{width:100%;max-width:420px;justify-self:center;display:block}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.float{animation:bob 4s ease-in-out infinite}.f2{animation-delay:-1.3s}.f3{animation-delay:-2.6s}
+.how{max-width:1080px;margin:0 auto;padding:40px 20px 56px}
+.how h2{font-size:clamp(28px,4vw,38px);margin-bottom:20px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.trio div{background:var(--soft);border-radius:22px;padding:20px}
+.trio b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-family:Fredoka,sans-serif;font-size:20px;margin-bottom:10px}
+.trio h3{font-size:21px;margin-bottom:4px}.trio p{margin:0;color:var(--mut)}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr}.hero svg.art{max-width:300px;margin-top:-8px}.cta{padding-bottom:8px}}
+</style>
+<main id="app">
+<section class="hero"><div class="in">
+<div><h1>Achúntale<br>al <em>regalo</em>.</h1><p>Tu persona responde un quiz de dos minutos. Tú eliges el presupuesto. Nosotros cruzamos todo y te damos ideas que sí le van a gustar.</p>
+<div class="cta"><button class="big y" data-go="rec">Crear mi perfil</button><button class="big w" data-go="reg">Voy a regalar</button></div></div>
+<svg class="art" viewBox="0 0 400 330" aria-hidden="true"><ellipse cx="200" cy="322" rx="150" ry="14" fill="#c42a1c"/><rect x="95" y="150" width="210" height="170" rx="14" fill="#ffc93c"/><rect x="80" y="112" width="240" height="52" rx="12" fill="#fff"/><rect x="185" y="112" width="30" height="208" fill="#c42a1c"/><path d="M200 112c-30-60-90-55-82-20 6 26 50 28 82 20zm0 0c30-60 90-55 82-20-6 26-50 28-82 20z" fill="#fff"/><circle cx="200" cy="108" r="12" fill="#c42a1c"/><g class="float"><rect x="18" y="60" width="74" height="34" rx="17" fill="#fff"/><text x="55" y="83" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#c42a1c">Pádel</text></g><g class="float f2"><rect x="300" y="40" width="84" height="34" rx="17" fill="#241a22"/><text x="342" y="63" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#ffc93c">Café</text></g><g class="float f3"><rect x="314" y="190" width="76" height="34" rx="17" fill="#fff"/><text x="352" y="213" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#c42a1c">Gato</text></g><path class="float f2" d="M42 210l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffc93c"/><circle class="float" cx="120" cy="40" r="8" fill="#ffc93c"/></svg>
+</div></section>
+<section class="how"><h2>Así funciona</h2><div class="trio">
+<div><b>1</b><h3>Quien recibe hace el quiz</h3><p>Solo alternativas. Si marca deporte, le preguntamos cuál practica.</p></div>
+<div><b>2</b><h3>Te manda su código</h3><p>Lo comparte por WhatsApp. Sirve para todos sus cumpleaños y fechas.</p></div>
+<div><b>3</b><h3>Tú haces el match</h3><p>Eliges ocasión y presupuesto, y recibes ideas con links para comprar.</p></div>
+</div></section>
+</main>
+
+<style>
+.wiz{max-width:720px;margin:0 auto;padding:22px 20px 60px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 8px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-weight:700;font-size:14px}
+.q{animation:in .3s ease;padding:26px 0 8px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.q h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.q .sub{color:var(--mut);margin:0 0 22px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:50px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;transition:all .15s}
+.opt:hover{border-color:var(--red)}
+.opt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.opt[aria-pressed=true]::before{content:'✓ '}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.tile{min-height:76px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;text-align:left;padding:14px 18px;transition:all .15s}
+.tile small{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+.tile:hover{border-color:var(--red)}
+.tile[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tile[aria-pressed=true] small{color:#ffe3dd}
+.field{width:100%;min-height:58px;padding:12px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.field:focus{border-color:var(--red);outline:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.back{background:none;border:0;font-weight:800;color:var(--mut);min-height:48px;padding:0 6px}
+.err{color:light-dark(var(--deep),var(--sun));font-weight:700;min-height:1.5em;margin:12px 0 0}
+.link{background:none;border:0;padding:0;color:light-dark(var(--deep),var(--sun));font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-top:14px;min-height:44px}
+</style>
+
+<style>
+.done{text-align:center;padding:30px 0}
+.done svg{width:120px;margin:0 auto 10px;display:block}
+.done h2{font-size:clamp(30px,5vw,42px);margin-bottom:8px}
+.codebox{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px;justify-content:center}
+.codebox input{flex:1 1 280px;font:14px ui-monospace,monospace;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.res{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.who{background:var(--soft);border-radius:24px;padding:20px 22px;margin-bottom:26px;display:grid;gap:8px}
+.who h2{font-size:clamp(28px,5vw,40px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.who p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;animation:in .35s ease both}
+.card h3{font-size:22px}
+.card .why{color:var(--mut);margin:0;font-size:15px}
+.card .pr{font-weight:800;color:light-dark(var(--deep),var(--sun));font-size:18px}
+.card .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.card .lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;font-size:14px}
+.card .lk a+a{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.card.best{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff}
+.card.best .why{color:#ffe3dd}.card.best .pr{color:var(--sun)}
+.card.best .lk a{background:var(--sun);color:#241a22}.card.best .lk a+a{background:transparent;color:#fff;border-color:#fff}
+.card.best h3{font-size:clamp(26px,4vw,34px)}
+.badge{align-self:flex-start;background:var(--sun);color:#241a22;font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+.ai{margin-top:0;margin-bottom:6px;border-radius:24px;background:var(--sun);color:#241a22;padding:22px}
+.ai h3{font-size:26px;margin-bottom:6px}.ai p{margin:0 0 14px}
+.ai .cards{margin-top:16px}.ai .card{color:var(--ink)}
+.aih{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.big.sm{min-height:46px;padding:0 18px;font-size:15px}
+.sec{font-size:clamp(24px,4vw,30px);margin:34px 0 14px}
+.badge.cl{background:#241a22;color:#ffc93c}
+.skel{min-height:170px;gap:12px}.skel i{display:block;height:16px;border-radius:8px;background:var(--soft);animation:pulse 1.2s ease-in-out infinite}.skel i:first-child{width:70%;height:24px}.skel i:last-child{width:40%}
+@keyframes pulse{50%{opacity:.45}}
+.again{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+</style>
+
+<script>
+{
+// ▼▼ Pega aquí la dirección de tu servidor de Cloudflare (ej: https://achuntale-ia.tuusuario.workers.dev) ▼▼
+const AI_URL = '';
+// ▲▲ Déjalo vacío si no tienes servidor: la app funciona igual, sin IA ▲▲
+
+const INT=[['deporte','Deporte'],['outdoor','Outdoor y viajes'],['musica','Música'],['lectura','Lectura'],['cocina','Cocina'],['cafe','Café, té o mate'],['tecno','Tecnología'],['gaming','Videojuegos'],['series','Cine y series'],['arte','Arte y manualidades'],['plantas','Plantas'],['mascotas','Mascotas'],['belleza','Belleza y autocuidado'],['moda','Moda y accesorios'],['foto','Fotografía'],['bienestar','Bienestar y descanso'],['juegos','Juegos de mesa'],['hogar','Hogar y deco']];
+const SUB={
+deporte:['¿Qué deporte practicas?',[['running','Running'],['gym','Gym'],['futbol','Fútbol'],['padel','Pádel o tenis'],['ciclismo','Ciclismo'],['natacion','Natación'],['yoga','Yoga o pilates']]],
+outdoor:['¿Qué tipo de salidas te gustan?',[['trekking','Trekking'],['camping','Camping'],['playa','Playa'],['viajes','Viajar a otras ciudades o países']]],
+musica:['¿Cómo vives la música?',[['escuchar','Escuchar en casa o en la calle'],['conciertos','Ir a conciertos'],['toca','Toco un instrumento'],['vinilos','Colecciono vinilos o discos']]],
+lectura:['¿Qué te gusta leer?',[['novelas','Novelas'],['nofic','Desarrollo personal o no ficción'],['comics','Cómics o manga'],['digital','Leo en pantalla']]],
+cocina:['¿Qué te gusta cocinar?',[['salado','Comida casera'],['reposteria','Repostería'],['asados','Asados'],['cocteles','Tragos y cócteles']]],
+cafe:['¿Qué tomas más?',[['cafe2','Café'],['te','Té'],['mate','Mate']]],
+tecno:['¿Qué tecnología usas más?',[['celular','Celular'],['compu','Computador y escritorio'],['smarthome','Casa inteligente'],['gadgets','Gadgets nuevos']]],
+gaming:['¿Dónde juegas?',[['ps','PlayStation'],['xbox','Xbox'],['nintendo','Nintendo'],['pc','PC']]],
+series:['¿Cómo prefieres ver?',[['casa','Series en casa'],['cine','Ir al cine'],['anime','Anime']]],
+arte:['¿Qué haces?',[['pintura','Pintar o dibujar'],['tejido','Tejer o manualidades'],['ceramica','Cerámica']]],
+plantas:['¿Qué plantas te gustan?',[['interior','De interior'],['huerto','Huerto o hierbas']]],
+mascotas:['¿Qué mascota tienes?',[['perro','Perro'],['gato','Gato']]],
+belleza:['¿Qué te gusta más?',[['skincare','Skincare'],['maquillaje','Maquillaje'],['spa','Masajes o spa']]],
+moda:['¿Qué usas más?',[['joyas','Joyas'],['bolsos','Carteras o bolsos'],['zapatillas','Zapatillas'],['billetera','Billeteras y cinturones']]],
+foto:['¿Con qué sacas fotos?',[['instant','Me gustaría una cámara'],['celfoto','Con el celular']]],
+bienestar:['¿Qué te ayuda a relajarte?',[['medita','Meditar'],['dormir','Dormir bien'],['aromas','Aromas y velas']]],
+juegos:['¿Qué juegos prefieres?',[['estrategia','De estrategia'],['party','Para grupos y carretes'],['cartas','De cartas']]],
+hogar:['¿Qué te gusta para la casa?',[['deco','Decoración'],['acogedor','Cosas acogedoras'],['orden','Orden y organización']]]};
+const EST=[['util','Algo útil'],['exp','Una experiencia'],['senti','Algo con significado'],['divert','Algo divertido'],['darse','Un gusto que no me daría']];
+const NEC=[['n-aud','Audífonos'],['n-bot','Botella o termo'],['n-moch','Mochila o bolso'],['n-carg','Cargador o accesorios del celular'],['n-ropa','Ropa deportiva'],['n-casa','Algo para la casa'],['n-nada','Nada por ahora']];
+const NO=[['c-perf','Perfumes'],['c-ropa','Ropa'],['c-taza','Tazas y termos'],['c-deco','Decoración'],['c-comida','Dulces o comida'],['c-libro','Libros'],['c-exp','Salidas o experiencias']];
+const PRE=[[0,15000,'Hasta $15.000'],[15000,30000,'$15.000 a $30.000'],[30000,60000,'$30.000 a $60.000'],[60000,100000,'$60.000 a $100.000'],[100000,1e9,'Más de $100.000']];
+// [idea, precio aprox CLP, etiquetas (gustos, subgustos, necesidades y categorías), estilos, búsqueda]
+const CAT=[
+['Zapatillas o calcetines técnicos de running',35000,'deporte running n-ropa c-ropa','util','calcetines running'],
+['Cinturón o banano para correr',12000,'deporte running','util','cinturon running'],
+['Inscripción a una corrida',25000,'deporte running c-exp','exp senti','inscripcion corrida'],
+['Guantes y accesorios de gym',15000,'deporte gym','util','guantes gimnasio'],
+['Shaker y botella para el gym',12000,'deporte gym n-bot c-taza','util','shaker gym'],
+['Polera o calza deportiva',22000,'deporte gym running yoga n-ropa c-ropa','util','calza deportiva'],
+['Bolso deportivo',30000,'deporte gym futbol padel natacion n-moch','util','bolso deportivo'],
+['Balón de fútbol de buena calidad',25000,'deporte futbol','util divert','balon futbol'],
+['Camiseta de su equipo de fútbol',45000,'deporte futbol c-ropa','senti darse','camiseta futbol'],
+['Paleta o raqueta nueva',55000,'deporte padel','darse util','paleta padel'],
+['Tubo de pelotas y grips',12000,'deporte padel','util','pelotas padel'],
+['Luces y accesorios para bicicleta',15000,'deporte ciclismo','util','luces bicicleta'],
+['Lentes y gorra de natación',15000,'deporte natacion','util','lentes natacion'],
+['Mat de yoga',20000,'deporte yoga bienestar medita','util','mat de yoga'],
+['Clase de prueba (escalada, pádel, spinning)',20000,'deporte gym padel c-exp','exp divert','clase escalada'],
+['Botella térmica de acero',15000,'deporte outdoor trekking camping n-bot c-taza','util','botella termica acero'],
+['Mochila de trekking',40000,'outdoor trekking viajes n-moch','util','mochila trekking'],
+['Linterna frontal recargable',13000,'outdoor trekking camping','util','linterna frontal'],
+['Hamaca o set de picnic',30000,'outdoor camping playa hogar','divert util','set picnic'],
+['Toalla de microfibra y bolso de playa',18000,'outdoor playa','util','toalla microfibra'],
+['Organizador de viaje y candado TSA',15000,'outdoor viajes','util','organizador maleta'],
+['Almohada de viaje',12000,'outdoor viajes dormir','util','almohada de viaje'],
+['Audífonos inalámbricos',35000,'musica escuchar tecno celular deporte running gym n-aud','util darse','audifonos inalambricos'],
+['Parlante bluetooth portátil',25000,'musica escuchar outdoor playa camping party','divert util','parlante bluetooth portatil'],
+['Entradas para un concierto',50000,'musica conciertos c-exp','exp darse','entradas concierto'],
+['Accesorios para su instrumento (cuerdas, afinador, púas)',15000,'musica toca','util','afinador guitarra'],
+['Vinilo de su artista favorito',28000,'musica vinilos','senti darse','vinilo'],
+['Novela de su autor favorito',15000,'lectura novelas c-libro','senti','novela'],
+['Libro de desarrollo personal o negocios',16000,'lectura nofic c-libro','util senti','libro desarrollo personal'],
+['Tomo de manga o cómic',10000,'lectura comics c-libro','divert','manga'],
+['Kindle o lector digital',110000,'lectura digital tecno gadgets','darse util','kindle'],
+['Lámpara de lectura recargable',13000,'lectura novelas nofic comics hogar','util','lampara lectura recargable'],
+['Set de utensilios o cuchillos de cocina',30000,'cocina salado n-casa','util','set utensilios cocina'],
+['Clase de cocina',35000,'cocina salado reposteria c-exp','exp divert','clase de cocina'],
+['Moldes y mangas de repostería',18000,'cocina reposteria','util divert','moldes reposteria'],
+['Kit de parrilla',25000,'cocina asados','util','kit parrilla'],
+['Kit de coctelería',22000,'cocina cocteles party','divert','kit cocteleria'],
+['Libro de recetas',18000,'cocina salado reposteria c-libro','util senti','libro de recetas'],
+['Cafetera de émbolo o moka',20000,'cafe cafe2 n-casa','util','cafetera embolo'],
+['Café de especialidad',14000,'cafe cafe2 c-comida','darse','cafe de especialidad'],
+['Set de tés e infusiones',13000,'cafe te c-comida','darse','set te'],
+['Mate, bombilla y termo',25000,'cafe mate c-taza','util senti','set mate'],
+['Taza térmica de viaje',12000,'cafe cafe2 te outdoor c-taza','util','mug termico'],
+['Cargador portátil (power bank)',15000,'tecno celular outdoor viajes n-carg','util','power bank'],
+['Cargador inalámbrico',15000,'tecno celular n-carg','util','cargador inalambrico'],
+['Soporte para notebook',18000,'tecno compu','util','soporte notebook'],
+['Teclado y mouse inalámbricos',25000,'tecno compu pc','util','teclado mouse inalambrico'],
+['Ampolleta o enchufe inteligente',12000,'tecno smarthome hogar','divert util','enchufe inteligente'],
+['Gadget curioso (mini proyector, luz LED inteligente)',30000,'tecno gadgets series casa','divert darse','luz led inteligente'],
+['Tarjeta de regalo PlayStation',20000,'gaming ps','divert darse','gift card playstation'],
+['Tarjeta de regalo Xbox',20000,'gaming xbox','divert darse','gift card xbox'],
+['Tarjeta de regalo Nintendo',20000,'gaming nintendo','divert darse','gift card nintendo'],
+['Juego o tarjeta de Steam',20000,'gaming pc','divert darse','gift card steam'],
+['Audífonos gamer',35000,'gaming ps xbox pc n-aud','darse util','audifonos gamer'],
+['Manta y cojín para maratonear series',20000,'series casa hogar acogedor c-deco','darse','manta polar'],
+['Entradas al cine con cabritas',15000,'series cine c-exp','exp divert','gift card cine'],
+['Figura o póster de su anime favorito',18000,'series anime','divert senti','figura anime'],
+['Kit de acuarelas o lápices',20000,'arte pintura','divert senti','kit acuarelas'],
+['Kit de tejido o manualidades',16000,'arte tejido','divert','kit tejido'],
+['Taller de cerámica',40000,'arte ceramica c-exp','exp divert','taller ceramica'],
+['Planta de interior con macetero',15000,'plantas interior hogar deco c-deco','senti divert','macetero planta interior'],
+['Kit para cultivar hierbas',14000,'plantas huerto cocina','divert util','kit cultivo hierbas'],
+['Cama o juguete para perro',20000,'mascotas perro','util divert','cama perro'],
+['Rascador o juguete para gato',20000,'mascotas gato','util divert','rascador gato'],
+['Placa con nombre para la mascota',10000,'mascotas perro gato','senti','placa identificacion mascota'],
+['Set de skincare',25000,'belleza skincare','darse','set skincare'],
+['Paleta o set de maquillaje',22000,'belleza maquillaje','darse','set maquillaje'],
+['Masaje o día de spa',45000,'belleza spa bienestar c-exp','exp darse','masaje spa gift card'],
+['Perfume',45000,'belleza c-perf','darse','perfume'],
+['Collar o pulsera',25000,'moda joyas','senti darse','collar plata'],
+['Joya personalizada con inicial',30000,'moda joyas','senti','collar personalizado'],
+['Cartera o bolso',35000,'moda bolsos n-moch','darse util','cartera mujer'],
+['Limpiador y cuidado de zapatillas',12000,'moda zapatillas','util','kit limpieza zapatillas'],
+['Billetera o cinturón de cuero',25000,'moda billetera','util darse','billetera cuero'],
+['Cámara instantánea',70000,'foto instant tecno gadgets','darse divert','camara instantanea'],
+['Trípode o aro de luz para celular',15000,'foto celfoto tecno celular','util','tripode celular'],
+['Álbum impreso con fotos juntos',20000,'foto celfoto','senti','album de fotos personalizado'],
+['Suscripción o libro de meditación',10000,'bienestar medita','util senti','libro meditacion'],
+['Antifaz y almohada para dormir mejor',15000,'bienestar dormir hogar','util darse','antifaz para dormir'],
+['Difusor de aromas o set de velas',18000,'bienestar aromas hogar deco c-deco','darse','difusor aromas'],
+['Juego de mesa de estrategia',28000,'juegos estrategia','divert','juego de mesa estrategia'],
+['Juego de mesa para grupos',18000,'juegos party','divert','juego de mesa para grupos'],
+['Juego de cartas',10000,'juegos cartas','divert','juego de cartas'],
+['Cuadro o lámina decorativa',20000,'hogar deco c-deco','senti darse','cuadro decorativo'],
+['Organizadores para la casa',15000,'hogar orden n-casa','util','organizador'],
+['Carta escrita a mano + un detalle que le guste',5000,'','senti','tarjeta regalo'],
+['Una salida planificada por ti',30000,'c-exp','exp senti','gift card restaurant']
+].map(([t,pr,tags,est,q])=>({t,pr,tags:tags.split(' ').filter(Boolean),est:est.split(' '),q}));
+
+const OC=[['Cumpleaños','🎂'],['Navidad',''],['San Valentín o aniversario',''],['Día de la Madre o del Padre',''],['Amigo secreto',''],['Agradecimiento',''],['Solo porque sí','']].map(x=>x[0]);
+const REL=[['Amigo o amiga','Alguien de confianza'],['Pareja','Romántico o especial'],['Familia','Mamá, papá, hermanos…'],['Compañero de trabajo o U','Algo más neutro']];
+const DEMO={n:'Cata',i:['deporte','musica','cafe'],s:['running','gym','escuchar','cafe2'],e:['util','exp'],ne:['n-aud','n-bot'],no:['c-perf','c-taza']};
+const $=id=>document.getElementById(id),app=$('app'),HOME=app.innerHTML;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp=n=>'$'+n.toLocaleString('es-CL');
+const ALLSUB=Object.values(SUB).flatMap(x=>x[1]);
+const lab=(L,k)=>(L.find(x=>x[0]===k)||[,k])[1];
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const blank=()=>({view:'home',step:0,r:{n:'',i:[],s:[],e:[],ne:[],no:[]},g:{code:'',oc:'',pre:-1,rel:''},err:''});
+let S=blank();
+const enc=o=>'ACH1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function dec(s){s=s.trim();const m=s.match(/(ACH1|RG2)-([A-Za-z0-9+/=]+)/);if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[2]))));
+ const keep=(a,L)=>{const k=new Set(L.map(x=>x[0]));return(Array.isArray(a)?a:[]).filter(x=>k.has(x))};
+ return{n:String(o.n||'').slice(0,40),i:keep(o.i,INT),s:keep(o.s,ALLSUB),e:keep(o.e,EST),ne:keep(o.ne,NEC),no:keep(o.no,NO)}}
+
+const recSteps=()=>['nombre','gustos',...S.r.i.map(k=>'sub:'+k),'estilo','nec','no'];
+const regSteps=['code','oc','pre','rel'];
+const toggle=(arr,k)=>{const i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1)};
+const opts=(L,sel,key)=>`<div class="opts">${L.map(([k,t])=>`<button class="opt" data-t="${key}" data-k="${k}" aria-pressed="${sel.includes(k)}">${t}</button>`).join('')}</div>`;
+const tiles=(L,sel,key)=>`<div class="grid">${L.map(([k,t,sm])=>`<button class="tile" data-t="${key}" data-k="${esc(k)}" aria-pressed="${sel===k}">${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</button>`).join('')}</div>`;
+function frame(steps,body,canNext,last){const n=S.step+1,t=steps.length;
+ return `<div class="wiz"><div class="meta"><span>Paso ${n} de ${t}</span><span>${Math.round(n/t*100)}%</span></div><div class="bar"><i style="width:${n/t*100}%"></i></div>
+ <div class="q">${body}</div><p class="err" role="alert">${esc(S.err)}</p>
+ <div class="nav"><button class="back" data-a="back">← Atrás</button>${canNext===null?'':`<button class="big r" data-a="next"${canNext?'':' disabled'}>${last||'Siguiente →'}</button>`}</div></div>`}
+
+function render(){S.err=S.err||'';
+ if(S.view==='home'){app.innerHTML=HOME;return}
+ if(S.view==='rec'){const st=recSteps(),k=st[S.step],r=S.r,last=S.step===st.length-1?'Crear mi código':'';let b='';
+  if(k==='nombre')b=`<h2>Hola, ¿cómo te llamas?</h2><p class="sub">Así sabrán que el perfil es tuyo.</p><input class="field" id="r-nombre" maxlength="40" placeholder="Tu nombre" value="${esc(r.n)}" autocomplete="given-name">`;
+  else if(k==='gustos')b=`<h2>¿Qué te gusta?</h2><p class="sub">Marca todo lo que quieras. Por cada uno te haremos una pregunta más.</p>${opts(INT,r.i,'i')}`;
+  else if(k.startsWith('sub:')){const x=SUB[k.slice(4)];b=`<h2>${x[0]}</h2><p class="sub">Sobre ${low(lab(INT,k.slice(4)))}. Puedes marcar varias.</p>${opts(x[1],r.s,'s')}`}
+  else if(k==='estilo')b=`<h2>¿Qué tipo de regalo prefieres?</h2><p class="sub">Elige uno o varios.</p>${opts(EST,r.e,'e')}`;
+  else if(k==='nec')b=`<h2>¿Necesitas renovar algo?</h2><p class="sub">Si se te rompió o ya está viejo, este es el momento.</p>${opts(NEC,r.ne,'ne')}`;
+  else b=`<h2>¿Qué prefieres que NO te regalen?</h2><p class="sub">Para que nadie falle. Opcional.</p>${opts(NO,r.no,'no')}`;
+  const ok=k==='nombre'?!!r.n.trim():k==='gustos'?r.i.length>0:true;
+  app.innerHTML=frame(st,b,ok,last);if(k==='nombre'){const f=$('r-nombre');f.focus();f.setSelectionRange(f.value.length,f.value.length)}return}
+ if(S.view==='code'){const c=enc(S.r),msg=`¡Hice mi perfil de regalos en Achúntale! 🎁 Usa este código para achuntarle: ${c}`;
+  app.innerHTML=`<div class="wiz"><div class="done"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="22" y="48" width="76" height="58" rx="8" fill="#ffc93c"/><rect x="14" y="34" width="92" height="20" rx="6" fill="#ec4130"/><rect x="54" y="34" width="12" height="72" fill="#c42a1c"/><path d="M60 34c-10-22-32-20-29-7 2 9 18 10 29 7zm0 0c10-22 32-20 29-7-2 9-18 10-29 7z" fill="#ec4130"/></svg>
+  <h2>¡Listo, ${esc(S.r.n)}!</h2><p class="sub" style="color:var(--mut)">Este es tu código. Envíaselo a quien te quiera regalar algo. Te sirve para cualquier fecha.</p>
+  <div class="codebox"><input id="r-code" readonly value="${esc(c)}" aria-label="Tu código"><button class="big r" data-a="copy">Copiar</button></div>
+  <div class="again" style="justify-content:center"><a class="big y" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="big k" data-a="edit">Editar respuestas</button></div></div></div>`;return}
+ if(S.view==='reg'){const k=regSteps[S.step],g=S.g;let b='',ok=true,last='';
+  if(k==='code'){b=`<h2>Pega el código de tu persona</h2><p class="sub">Te lo tuvo que enviar después de hacer su quiz.</p><input class="field" id="g-code" style="font-size:16px;font-family:ui-monospace,monospace" placeholder="ACH1-…" value="${esc(g.code)}" autocomplete="off"><button class="link" data-a="demo">¿No tienes uno? Prueba con un perfil de ejemplo</button>`;ok=!!g.code.trim()}
+  else if(k==='oc'){b=`<h2>¿Para qué ocasión?</h2><p class="sub">Toca una opción.</p>${tiles(OC.map(o=>[o,o]),g.oc,'oc')}`;ok=null}
+  else if(k==='pre'){b=`<h2>¿Cuánto quieres gastar?</h2><p class="sub">Precios aproximados en pesos chilenos.</p>${tiles(PRE.map((p,i)=>[String(i),p[2]]),String(g.pre),'pre')}`;ok=null}
+  else{b=`<h2>¿Qué relación tienen?</h2><p class="sub">Nos ayuda a ajustar el tono del regalo.</p>${tiles(REL.map(x=>[x[0],x[0],x[1]]),g.rel,'rel')}`;ok=null}
+  app.innerHTML=frame(regSteps,b,ok,last);if(k==='code')$('g-code').focus();return}
+ if(S.view==='res')renderRes();
+}
+
+function match(p,pi){const [lo,hi]=PRE[pi];
+ return CAT.filter(x=>!x.tags.some(t=>p.no.includes(t))).map(x=>{
+  const hs=x.tags.filter(t=>p.s.includes(t)),hi2=x.tags.filter(t=>p.i.includes(t)),hn=x.tags.filter(t=>p.ne.includes(t)),he=x.est.filter(t=>p.e.includes(t));
+  let s=hs.length*4+hi2.length*2+hn.length*6+he.length*2;const ints=x.tags.filter(t=>INT.some(i=>i[0]===t));if(!ints.length)s+=1;else if(!hi2.length)s-=5;
+  if(!hs.length&&!hn.length&&x.tags.some(t=>ALLSUB.some(a=>a[0]===t))&&p.s.length)s-=1;
+  if(x.pr>hi)s-=8;else if(x.pr<lo*0.6)s-=2;
+  const why=[hn.length?'Dijo que necesita '+hn.map(t=>low(lab(NEC,t))).join(' y '):'',hs.length?'Le gusta '+hs.map(t=>low(lab(ALLSUB,t))).join(' y '):hi2.length?'Le gusta '+hi2.map(t=>low(lab(INT,t))).join(' y '):'',he.length?'prefiere '+he.map(t=>low(lab(EST,t))).join(' o '):''].filter(Boolean).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('. ');
+  return{...x,s,why:why?why+'.':'Un clásico que casi siempre funciona.'}})
+ .filter(x=>x.s>1).sort((a,b)=>b.s-a.s).slice(0,7)}
+
+const links=q=>[['Mercado Libre','https://listado.mercadolibre.cl/'+encodeURIComponent(q.trim().replace(/\s+/g,'-'))],['Falabella','https://www.falabella.com/falabella-cl/search?Ntt='+encodeURIComponent(q)],['Paris','https://www.paris.cl/search/?q='+encodeURIComponent(q)]];
+const okUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return''}};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
+const card=(t,why,price,q,best,i)=>`<article class="card${best?' best':''}" style="animation-delay:${i*60}ms">${best?'<span class="badge">Mejor match</span>':''}<h3>${esc(t)}</h3><p class="why">${esc(why)}</p><div class="pr">${esc(price)}</div><div class="lk">${links(q).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></article>`;
+const aiCard=(x,i)=>{const u=okUrl(String(x.url||'')),q=String(x.busqueda||x.producto||'');
+ return `<article class="card" style="animation-delay:${i*80}ms">${x.chilena===true?'<span class="badge cl">Marca chilena</span>':''}<h3>${esc(x.producto||'')}</h3><p class="why">${esc(x.porque||'')}</p><div class="pr">${esc(x.precio||'')}</div>${x.tienda?`<p class="why"><b>Dónde:</b> ${esc(x.tienda)}</p>`:''}<div class="lk">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver producto en ${esc(host(u))}</a>`:links(q).slice(0,2).map(([n,l])=>`<a href="${esc(l)}" target="_blank" rel="noopener">Buscar en ${n}</a>`).join('')}</div></article>`};
+
+let P=null;
+function renderRes(){setTimeout(()=>{if(hasAI())askAI()},0);const p=P,g=S.g,m=match(p,g.pre),tag=t=>`<span>${esc(t)}</span>`;
+ app.innerHTML=`<div class="res"><div class="who"><h2>Ideas para ${esc(p.n)}</h2>
+ <div class="tags">${p.i.map(x=>tag(lab(INT,x))).join('')}${p.s.map(x=>tag(lab(ALLSUB,x))).join('')}${p.e.map(x=>tag(lab(EST,x))).join('')}</div>
+ <p><b>${esc(g.oc)}</b> · ${esc(PRE[g.pre][2])} · ${esc(g.rel)}</p>
+ ${p.ne.length&&!p.ne.includes('n-nada')?`<p><b>Necesita:</b> ${esc(p.ne.map(x=>lab(NEC,x)).join(', '))}</p>`:''}${p.no.length?`<p><b>Mejor no:</b> ${esc(p.no.map(x=>lab(NO,x)).join(', '))}</p>`:''}</div>
+ <div class="ai" id="ai" hidden><div class="aih"><h3>${sample?'Productos reales':'Ideas con IA'} para ${esc(p.n)}</h3><button class="big k sm" data-a="ai" id="ai-go">Buscar otros</button></div><p id="ai-msg">Nuestra IA está buscando productos en tiendas y marcas chilenas…</p><div class="cards" id="ai-out"></div><p class="note" style="color:#5a4a1a">${sample?'Encontrados con IA en internet. Revisa precio y stock antes de comprar.':'Ideas generadas con IA. Los botones buscan el producto en cada tienda.'}</p></div>
+ <h2 class="sec">${hasAI()?'Más ideas para inspirarte':'Ideas para ti'}</h2>
+ <div class="cards">${m.length?m.map((x,i)=>card(x.t,x.why,'Aprox. '+clp(x.pr),x.q,i===0&&!hasAI(),i)).join(''):'<p>No encontramos ideas en ese presupuesto. Prueba con uno mayor.</p>'}</div>
+ <p class="note">Precios aproximados de referencia. Los botones abren la búsqueda en cada tienda.</p>
+ <div class="again"><button class="big r" data-a="budget">Cambiar presupuesto</button><button class="big k" data-a="restart">Volver al inicio</button></div></div>`}
+
+let aiCtl=null;
+const hasAI=()=>!!(sample||AI_URL);
+async function askAI(){const box=$('ai');if(!hasAI()||!box)return;box.hidden=false;
+ const b=$('ai-go'),out=$('ai-out'),msg=$('ai-msg'),p=P,g=S.g;
+ aiCtl?.abort();const ctl=aiCtl=new AbortController();b.disabled=true;
+ msg.textContent=sample?'Nuestra IA está buscando productos en tiendas y marcas chilenas…':'Nuestra IA está pensando ideas a su medida…';
+ out.innerHTML=Array.from({length:4},()=>'<div class="card skel"><i></i><i></i><i></i></div>').join('');
+ if(!sample){try{const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({nombre:p.n,gustos:p.i.map(x=>lab(INT,x)),detalle:p.s.map(x=>lab(ALLSUB,x)),estilo:p.e.map(x=>lab(EST,x)),necesita:p.ne.map(x=>lab(NEC,x)),no:p.no.map(x=>lab(NO,x)),ocasion:g.oc,relacion:g.rel,presupuesto:PRE[g.pre][2]})});
+   if(ctl!==aiCtl)return;const d=await res.json().catch(()=>({}));if(!res.ok)throw{code:res.status===429?'rate_limited':'error'};
+   const L=(Array.isArray(d.ideas)?d.ideas:[]).slice(0,4).map(x=>({...x,url:''}));out.innerHTML=L.length?L.map(aiCard).join(''):'';msg.textContent=L.length?`Elegidas según lo que ${p.n} respondió.`:'No llegaron ideas esta vez. Prueba de nuevo.'}
+  catch(err){if(ctl!==aiCtl||err?.name==='AbortError')return;out.innerHTML='';msg.textContent=err?.code==='rate_limited'?'La IA llegó a su límite gratis por hoy. Mira las ideas de abajo o prueba más tarde.':'No se pudo conectar con la IA. Prueba de nuevo.'}
+  b.disabled=false;return}
+ let web=false;try{web=!!(await sample.limits?.())?.webSearch}catch{}
+ const prompt=`Eres el asistente de Achúntale, una app chilena de regalos. Busca 4 productos concretos que se puedan comprar hoy en Chile para esta persona.
+Persona: ${p.n}. Gustos: ${p.i.map(x=>lab(INT,x)).join(', ')}. Detalle: ${p.s.map(x=>lab(ALLSUB,x)).join(', ')||'sin detalle'}.
+Prefiere: ${p.e.map(x=>lab(EST,x)).join(', ')||'sin preferencia'}. Necesita renovar: ${p.ne.map(x=>lab(NEC,x)).join(', ')||'nada en particular'}. NO quiere: ${p.no.map(x=>lab(NO,x)).join(', ')||'sin restricciones'}.
+Ocasión: ${g.oc}. Relación: ${g.rel}. Presupuesto: ${PRE[g.pre][2]} en pesos chilenos.
+Reglas: prioriza marcas chilenas y emprendimientos locales cuando existan; si no, tiendas que vendan en Chile (Falabella, Paris, Ripley, Mercado Libre u otras). Respeta el presupuesto. Evita lo que no quiere. Prioriza lo que necesita.${web?' Usa la búsqueda web y entrega el link directo a la página del producto.':' No inventes links: deja url vacío.'}
+Responde solo con un JSON: [{"producto":"nombre concreto","porque":"una frase","precio":"precio en CLP","tienda":"tienda o marca","chilena":true o false,"url":"https://... o vacío","busqueda":"2 a 4 palabras"}]`;
+ try{const r=await sample.json(prompt,web?{webSearch:true,signal:ctl.signal}:{signal:ctl.signal});if(ctl!==aiCtl)return;
+  const L=(Array.isArray(r)?r:Array.isArray(r?.productos)?r.productos:[]).slice(0,4);
+  out.innerHTML=L.length?L.map(aiCard).join(''):'';msg.textContent=L.length?`Elegidos según lo que ${p.n} respondió.`:'No encontramos productos esta vez. Prueba de nuevo.'}
+ catch(err){if(ctl!==aiCtl||err?.name==='AbortError')return;if(err?.code==='not_granted'){box.hidden=true;return}
+  out.innerHTML='';msg.textContent=err?.code==='rate_limited'?'Hay mucha demanda ahora. Prueba en un rato.':'No se pudo conectar con la IA. Prueba de nuevo.'}
+ b.disabled=false}
+
+function go(v){S.view=v;S.step=0;S.err='';render();scrollTo({top:0,behavior:'smooth'});save()}
+function next(){S.err='';
+ if(S.view==='rec'){if(S.step===recSteps().length-1){S.view='code';S.step=0}else S.step++}
+ else if(S.view==='reg'){if(regSteps[S.step]==='code'){try{P=dec(S.g.code)}catch{S.err='Ese código no es válido. Revisa que lo hayas copiado completo.';render();return}}
+  if(S.step===regSteps.length-1){S.view='res';S.step=0}else S.step++}
+ render();scrollTo({top:0,behavior:'smooth'});save()}
+function back(){S.err='';if(S.step>0)S.step--;else S.view='home';render();save()}
+
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go)return go(t.dataset.go);
+ const a=t.dataset.a,k=t.dataset.k,ty=t.dataset.t;
+ if(ty){if(['i','s','e','ne','no'].includes(ty)){const arr=S.r[ty];
+   if(ty==='ne'&&k==='n-nada'&&!arr.includes(k))arr.length=0;else if(ty==='ne'&&arr.includes('n-nada'))arr.splice(arr.indexOf('n-nada'),1);
+   toggle(arr,k);if(ty==='i'){const subs=new Set(S.r.i.flatMap(x=>SUB[x][1].map(y=>y[0])));S.r.s=S.r.s.filter(x=>subs.has(x))}
+   for(const b of app.querySelectorAll(`[data-t=${ty}]`))b.setAttribute('aria-pressed',arr.includes(b.dataset.k));
+   const nb=app.querySelector('[data-a=next]');if(nb&&ty==='i')nb.disabled=!arr.length;
+   const st=recSteps(),n=S.step+1,m=app.querySelector('.meta');if(m){m.innerHTML=`<span>Paso ${n} de ${st.length}</span><span>${Math.round(n/st.length*100)}%</span>`;app.querySelector('.bar i').style.width=n/st.length*100+'%'}
+   save();return}
+  S.g[ty]=ty==='pre'?+k:k;render();save();setTimeout(next,220);return}
+ if(a==='next')next();else if(a==='back')back();
+ else if(a==='demo'){S.g.code=enc(DEMO);render();save()}
+ else if(a==='copy'){navigator.clipboard.writeText($('r-code').value).then(()=>t.textContent='¡Copiado!',()=>{$('r-code').select();t.textContent='Selecciónalo y cópialo'})}
+ else if(a==='edit'){S.view='rec';S.step=0;render();save()}
+ else if(a==='ai')askAI();
+ else if(a==='budget'){S.view='reg';S.step=2;render();save()}
+ else if(a==='restart'){S=blank();P=null;render();scrollTo({top:0});save()}});
+app.addEventListener('input',e=>{if(e.target.id==='r-nombre'){S.r.n=e.target.value;const b=app.querySelector('[data-a=next]');if(b)b.disabled=!S.r.n.trim();save()}
+ if(e.target.id==='g-code'){S.g.code=e.target.value;const b=app.querySelector('[data-a=next]');if(b)b.disabled=!S.g.code.trim();save()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('field')){const b=app.querySelector('[data-a=next]');if(b&&!b.disabled)next()}});
+$('home').onclick=()=>{S.view='home';render();save()};
+
+let sample=null;
+const hot=window.claude?.hot;
+function save(){hot?.snapshot?.(()=>S)}
+function start(d){if(d&&d.view){S={...blank(),...d,r:{...blank().r,...d.r},g:{...blank().g,...d.g}};if(S.view==='res'){try{P=dec(S.g.code)}catch{S.view='reg';S.step=0}}render()}}
+hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch{}if(sample&&S.view==='res')renderRes()})();
+}
+</script>
+</body>
+</html>
